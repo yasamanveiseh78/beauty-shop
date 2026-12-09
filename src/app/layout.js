@@ -1,5 +1,6 @@
 
 import Layout from "@/components/layout/Layout";
+import NextAuthProvider from "@/providers/NextAuthProvider";
 import { iranSans } from "@/utils/font";
 import "./globals.css";
 
@@ -12,7 +13,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl">
       <body className={iranSans.className}>
-        <Layout>{children}</Layout>
+        <NextAuthProvider>
+          <Layout>{children}</Layout>
+        </NextAuthProvider>
       </body>
     </html>
   );

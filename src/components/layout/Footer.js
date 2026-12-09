@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <footer className="max-w-305 mx-auto p-3 bg-[#4b1729] text-white">
+    <footer className="max-w-350 mx-auto p-3 bg-[#8a2947] text-white">
       <div className="grid grid-cols-1 gap-10 px-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <h2 className="mb-5 text-2xl font-bold tracking-wide">BEAUTY SHOP</h2>

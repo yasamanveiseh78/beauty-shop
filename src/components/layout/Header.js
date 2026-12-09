@@ -1,23 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiSearch, FiShoppingBag, FiMenu, FiX } from "react-icons/fi";
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const categories = ["صفحه ی اصلی", "محصولات", "درباره ما", "تماس با ما"];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <>
       <header
-        dir="rtl"
-        className="sticky top-0 z-50 mx-auto w-full max-w-305 border-b border-[#eee5e2] bg-white"
+    
+        className="sticky top-0 z-50 mx-auto w-full max-w-350 border-b border-[#d4cbce] bg-white"
       >
         <div className="px-4 sm:px-6 lg:px-8">
-    
           <div className="grid grid-cols-2 items-center gap-6 py-4 lg:grid-cols-[minmax(160px,1fr)_minmax(0,550px)_minmax(160px,1fr)] lg:gap-8">
-   
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -50,7 +63,7 @@ function Header() {
                 type="button"
                 className="cursor-pointer whitespace-nowrap rounded-lg border border-[#eadbdd] bg-[#f3e5e3] px-4 py-2 text-sm font-medium text-[#5b1d32] transition hover:bg-[#ead5d6]"
               >
-                ورود | ثبت‌نام
+                ورود | ثبت‌ نام
               </button>
 
               <div className="hidden h-8 w-px bg-[#eadbdd] sm:block" />
@@ -79,8 +92,13 @@ function Header() {
             </div>
           </div>
 
-      
-          <nav className="hidden items-center justify-center gap-10 lg:flex">
+          <nav
+            className={`hidden items-center justify-center gap-10 overflow-hidden transition-all duration-300 ease-in-out lg:flex ${
+              isScrolled
+                ? "max-h-0 -translate-y-2 opacity-0"
+                : "max-h-16 translate-y-0 opacity-100"
+            }`}
+          >
             {categories.map((category) => (
               <button
                 key={category}
@@ -94,7 +112,6 @@ function Header() {
         </div>
       </header>
 
-
       <div
         onClick={() => setIsMenuOpen(false)}
         className={`fixed inset-0 z-60 bg-black/40 transition-opacity duration-300 lg:hidden ${
@@ -103,7 +120,6 @@ function Header() {
             : "pointer-events-none opacity-0"
         }`}
       />
-
 
       <aside
         aria-label="منوی دسته‌بندی محصولات"
