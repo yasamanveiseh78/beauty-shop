@@ -1,15 +1,11 @@
 
 import { requireUser } from "@/utils/auth-helpers";
+import DashboardPage from "@/components/template/DashboardPage";
 
-async function DashboardPage() {
+async function Dashboard() {
   const user = await requireUser();
 
-  return (
-    <main>
-      <h1>پنل کاربری</h1>
-      <p>خوش آمدی، {user.name}</p>
-    </main>
-  );
+  return <DashboardPage user={user} />;
 }
 
-export default DashboardPage;
+export default Dashboard;

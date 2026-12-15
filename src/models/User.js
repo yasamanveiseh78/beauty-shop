@@ -1,6 +1,47 @@
 
 import { Schema, model, models } from "mongoose";
 
+const addressSchema = new Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    receiverName: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    phone: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    province: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    city: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    postalCode: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    fullAddress: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+  },
+  { _id: true }
+);
+
 const userSchema = new Schema({
   name: {
     type: String,
@@ -26,6 +67,18 @@ const userSchema = new Schema({
     type: Date,
     default: () => Date.now(),
     immutable: true,
+  },
+  resetPasswordToken: {
+    type: String,
+    default: null,
+  },
+  resetPasswordExpires: {
+    type: Date,
+    default: null,
+  },
+  addresses: {
+    type: [addressSchema],
+    default: [],
   },
 });
 

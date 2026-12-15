@@ -19,9 +19,7 @@ export const authOptions = {
         }
 
         try {
-          console.log("1 - Before connectDB");
           await connectDB();
-          console.log("2 - After connectDB");
         } catch (error) {
           console.error("MongoDB Connection Error:", error);
           throw new Error("مشکلی در سرور رخ داده است");
@@ -41,8 +39,6 @@ export const authOptions = {
           throw new Error("ایمیل یا رمز عبور اشتباه است");
         }
 
-        console.log("User authenticated:", user.email);
-
         return {
           id: user._id.toString(),
           name: user.name,
@@ -54,10 +50,26 @@ export const authOptions = {
   ],
 
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
         token.id = user.id;
+        token.name = user.name;
+        token.email = user.email;
         token.role = user.role;
+      }
+
+      if (trigger === "update" && token.id) {
+        await connectDB();
+
+        const updatedUser = await User.findById(token.id).select(
+          "name email role"
+        );
+
+        if (updatedUser) {
+          token.name = updatedUser.name;
+          token.email = updatedUser.email;
+          token.role = updatedUser.role;
+        }
       }
 
       return token;
@@ -66,6 +78,8 @@ export const authOptions = {
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id;
+        session.user.name = token.name;
+        session.user.email = token.email;
         session.user.role = token.role;
       }
 

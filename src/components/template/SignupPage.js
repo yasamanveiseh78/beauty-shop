@@ -61,16 +61,16 @@ function SignupPage() {
       <Toaster position="top-center" />
 
       <div className="mx-auto max-w-3xl">
-        <h1 className="mb-8 text-center text-2xl font-bold text-[#8a2947] md:text-3xl">
+        <h1 className="mb-8 text-center text-2xl font-bold text-[#7B263F] md:text-3xl">
           ساخت حساب کاربری
         </h1>
 
-        <div className="rounded-[28px] border border-[#d399ab] bg-white p-6 shadow-[0_8px_30px_rgba(138,41,71,0.10)] md:p-10">
+        <div className="rounded-[28px] border border-[#E8C8D2] bg-white p-6 shadow-[0_8px_30px_rgba(123,38,63,0.12)] md:p-10">
           <form onSubmit={signupHandler} className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
                 <div className="mb-2 flex items-center gap-2">
-                  <FiUser className="text-lg text-[#a63c5c]" />
+                  <FiUser className="text-lg text-[#7B263F]" />
                   <label className="text-sm font-medium text-gray-700">
                     نام و نام خانوادگی
                   </label>
@@ -82,13 +82,13 @@ function SignupPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full rounded-xl border border-[#ead4dc] bg-[#fffafc] px-4 py-3 text-sm outline-none transition focus:border-[#a63c5c]"
+                  className="w-full rounded-xl border border-[#E8C8D2] bg-[#F9EEF1] px-4 py-3 text-sm text-[#343434] outline-none transition focus:border-[#7B263F] focus:bg-white"
                 />
               </div>
 
               <div>
                 <div className="mb-2 flex items-center gap-2">
-                  <FiMail className="text-lg text-[#a63c5c]" />
+                  <FiMail className="text-lg text-[#7B263F]" />
                   <label className="text-sm font-medium text-gray-700">
                     ایمیل
                   </label>
@@ -100,13 +100,13 @@ function SignupPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full rounded-xl border border-[#ead4dc] bg-[#fffafc] px-4 py-3 text-sm outline-none transition focus:border-[#a63c5c]"
+                  className="w-full rounded-xl border border-[#E8C8D2] bg-[#F9EEF1] px-4 py-3 text-sm text-[#343434] outline-none transition focus:border-[#7B263F] focus:bg-white"
                 />
               </div>
 
               <div>
                 <div className="mb-2 flex items-center gap-2">
-                  <FiLock className="text-lg text-[#a63c5c]" />
+                  <FiLock className="text-lg text-[#7B263F]" />
                   <label className="text-sm font-medium text-gray-700">
                     رمز عبور
                   </label>
@@ -118,13 +118,13 @@ function SignupPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full rounded-xl border border-[#ead4dc] bg-[#fffafc] px-4 py-3 text-sm outline-none transition focus:border-[#a63c5c]"
+                  className="w-full rounded-xl border border-[#E8C8D2] bg-[#F9EEF1] px-4 py-3 text-sm text-[#343434] outline-none transition focus:border-[#7B263F] focus:bg-white"
                 />
               </div>
 
               <div>
                 <div className="mb-2 flex items-center gap-2">
-                  <FiLock className="text-lg text-[#a63c5c]" />
+                  <FiLock className="text-lg text-[#7B263F]" />
                   <label className="text-sm font-medium text-gray-700">
                     تکرار رمز عبور
                   </label>
@@ -136,7 +136,7 @@ function SignupPage() {
                   value={repassword}
                   onChange={(e) => setRepassword(e.target.value)}
                   required
-                  className="w-full rounded-xl border border-[#ead4dc] bg-[#fffafc] px-4 py-3 text-sm outline-none transition focus:border-[#a63c5c]"
+                  className="w-full rounded-xl border border-[#E8C8D2] bg-[#F9EEF1] px-4 py-3 text-sm text-[#343434] outline-none transition focus:border-[#7B263F] focus:bg-white"
                 />
               </div>
             </div>
@@ -144,7 +144,7 @@ function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#8a2947] py-3 font-medium text-white transition hover:bg-[#702039] disabled:cursor-not-allowed disabled:opacity-70"
+              className="flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#7B263F] py-3 font-medium text-white transition hover:bg-[#A64D68] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? <Loader /> : "ثبت نام"}
             </button>
@@ -154,7 +154,7 @@ function SignupPage() {
             قبلاً حساب کاربری ساخته‌اید؟{" "}
             <Link
               href="/signin"
-              className="cursor-pointer font-semibold text-[#8a2947] hover:underline"
+              className="cursor-pointer font-semibold text-[#7B263F] transition hover:text-[#A64D68] hover:underline"
             >
               وارد شوید
             </Link>
