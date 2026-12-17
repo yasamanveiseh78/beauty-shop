@@ -4,27 +4,39 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import {
   FiSearch,
   FiShoppingBag,
+  FiHeart,
   FiMenu,
   FiX,
   FiUser,
 } from "react-icons/fi";
+
+import { useFavorites } from "@/providers/FavoritesProvider";
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const { data: session, status } = useSession();
+  const { favorites, loading } = useFavorites();
+
+  const pathname = usePathname();
 
   const categories = [
-    "صفحه اصلی",
-    "محصولات",
-    "درباره ما",
-    "تماس با ما",
+    { label: "صفحه اصلی", href: "/" },
+    { label: "محصولات", href: "/products" },
+    { label: "درباره ما", href: "/about" },
+    { label: "تماس با ما", href: "/contact" },
   ];
+
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  const favoriteCount = favorites.length;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,106 +53,114 @@ function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 mx-auto w-full max-w-350 border-b border-[#E8C8D2] bg-white shadow-[0_2px_12px_rgba(123,38,63,0.07)]">
+      <div className="bg-[#6E2139] px-4 py-2 text-center text-xs text-white">
+        ارسال رایگان برای سفارش‌های بالای ۱٬۵۰۰٬۰۰۰ تومان
+      </div>
+
+      <header className="sticky top-0 z-50 mx-auto w-full max-w-350 border-b border-[#EADFDF] bg-white shadow-[0_2px_12px_rgba(110,33,57,0.07)]">
         <div className="px-4 sm:px-6 lg:px-10">
-
-
-          <div className="grid grid-cols-2 items-center gap-5 py-5 lg:grid-cols-[minmax(160px,1fr)_minmax(0,550px)_minmax(160px,1fr)] lg:gap-8">
-
-        
+          <div className="grid grid-cols-2 items-center gap-x-3 gap-y-3 py-3 sm:gap-x-5 sm:py-4 lg:grid-cols-[minmax(160px,1fr)_minmax(0,550px)_minmax(160px,1fr)] lg:gap-8 lg:py-5">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 aria-label="باز کردن منو"
                 aria-expanded={isMenuOpen}
                 onClick={() => setIsMenuOpen(true)}
-                className="cursor-pointer text-[#7B263F] transition hover:text-[#A64D68] lg:hidden"
+                className="-m-1 cursor-pointer p-1 text-[#6E2139] transition hover:text-[#8F3453] lg:hidden"
               >
                 <FiMenu size={24} strokeWidth={1.5} />
               </button>
 
               <Link
                 href="/"
-                className="whitespace-nowrap text-xl font-bold tracking-tight text-[#7B263F] transition hover:text-[#A64D68] sm:text-2xl"
+                className="whitespace-nowrap text-lg font-bold tracking-tight text-[#6E2139] transition hover:text-[#8F3453] sm:text-2xl"
               >
                 Beauty Shop
               </Link>
             </div>
 
             <div className="hidden w-full lg:block">
-              <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-[#E5D5DA] bg-[#FEFCFD] px-4 transition focus-within:border-[#B98294]">
-                <FiSearch
-                  size={20}
-                  className="shrink-0 text-[#A64D68]"
-                  strokeWidth={1.5}
-                />
-
+              <div className="flex h-11 w-full items-center gap-2 rounded-full border border-[#EADFDF] bg-[#FBF8F6] pr-4 pl-1.5 transition focus-within:border-[#6E2139]">
                 <input
                   type="text"
-                  placeholder="جستجو در میان محصولات..."
-                  className="h-full w-full bg-transparent text-sm text-[#343434] outline-none placeholder:text-[#A69AA0]"
+                  placeholder="جستجوی برند، محصول یا دسته‌بندی…"
+                  className="h-full w-full bg-transparent text-sm text-[#2E2323] outline-none placeholder:text-[#9A8A90]"
                 />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#6E2139] text-white">
+                  <FiSearch size={17} strokeWidth={1.8} />
+                </span>
               </div>
             </div>
 
-   
-            <div className="flex items-center justify-end gap-4 sm:gap-5">
+            <div className="flex items-center justify-end gap-2.5 sm:gap-5">
               {status === "loading" ? (
                 <div className="h-9 w-24" />
               ) : session ? (
                 <Link
                   href="/dashboard"
-                  className="flex max-w-40 cursor-pointer items-center gap-2 text-sm font-medium text-[#7B263F] transition hover:text-[#A64D68]"
+                  aria-label={session.user?.name || "حساب کاربری"}
+                  className="flex max-w-40 cursor-pointer items-center gap-2 rounded-lg border border-[#EADFDF] p-2 text-sm font-medium text-[#6E2139] transition hover:border-[#6E2139] hover:text-[#8F3453] sm:px-3"
                 >
                   <FiUser size={20} strokeWidth={1.5} />
 
-                  <span className="truncate">
+                  <span className="hidden truncate sm:inline">
                     {session.user?.name || "حساب کاربری"}
                   </span>
                 </Link>
               ) : (
                 <Link
                   href="/signin"
-                  className="cursor-pointer whitespace-nowrap text-sm font-semibold text-[#7B263F] transition hover:text-[#A64D68]"
+                  aria-label="ورود | ثبت‌نام"
+                  className="flex cursor-pointer items-center whitespace-nowrap rounded-lg border border-[#EADFDF] p-2 text-sm font-semibold text-[#6E2139] transition hover:border-[#6E2139] hover:text-[#8F3453] sm:px-4"
                 >
-                  ورود | ثبت‌نام
+                  <FiUser size={20} strokeWidth={1.5} className="sm:hidden" />
+                  <span className="hidden sm:inline">ورود | ثبت‌نام</span>
                 </Link>
               )}
 
-              <div className="hidden h-6 w-px bg-[#E8C8D2] sm:block" />
+              <div className="hidden h-6 w-px bg-[#EADFDF] sm:block" />
+
+              <Link
+                href="/dashboard/favorites"
+                aria-label={`علاقه‌مندی‌ها، ${favoriteCount} محصول`}
+                className="relative -m-1 cursor-pointer p-1 text-[#6E2139] transition hover:text-[#8F3453]"
+              >
+                <FiHeart size={22} strokeWidth={1.5} />
+
+                {!loading && favoriteCount > 0 && (
+                  <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#6E2139] px-1 text-[9px] font-semibold text-white">
+                    {favoriteCount > 99 ? "99+" : favoriteCount}
+                  </span>
+                )}
+              </Link>
 
               <button
                 type="button"
                 aria-label="سبد خرید"
-                className="relative cursor-pointer text-[#7B263F] transition hover:text-[#A64D68]"
+                className="relative -m-1 cursor-pointer p-1 text-[#6E2139] transition hover:text-[#8F3453]"
               >
                 <FiShoppingBag size={22} strokeWidth={1.5} />
 
-                <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-[#7B263F] text-[9px] text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#6E2139] text-[9px] text-white">
                   0
                 </span>
               </button>
             </div>
 
-     
             <div className="col-span-2 w-full lg:hidden">
-              <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-[#E5D5DA] bg-[#FEFCFD] px-3 transition focus-within:border-[#B98294]">
-                <FiSearch
-                  size={19}
-                  className="shrink-0 text-[#A64D68]"
-                  strokeWidth={1.5}
-                />
-
+              <div className="flex h-11 w-full items-center gap-2 rounded-full border border-[#EADFDF] bg-[#FBF8F6] pr-4 pl-1.5 transition focus-within:border-[#6E2139]">
                 <input
                   type="text"
-                  placeholder="جستجو در میان محصولات..."
-                  className="h-full w-full bg-transparent text-sm text-[#343434] outline-none placeholder:text-[#A69AA0]"
+                  placeholder="جستجوی برند، محصول یا دسته‌بندی…"
+                  className="h-full w-full bg-transparent text-sm text-[#2E2323] outline-none placeholder:text-[#9A8A90]"
                 />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#6E2139] text-white">
+                  <FiSearch size={17} strokeWidth={1.8} />
+                </span>
               </div>
             </div>
           </div>
 
-   
           <nav
             className={`hidden items-center justify-center gap-12 overflow-hidden transition-all duration-300 ease-in-out lg:flex ${
               isScrolled
@@ -149,19 +169,22 @@ function Header() {
             }`}
           >
             {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                className="cursor-pointer whitespace-nowrap pb-4 text-[13px] font-medium text-[#5F454D] transition hover:text-[#7B263F]"
+              <Link
+                key={category.label}
+                href={category.href}
+                className={`cursor-pointer whitespace-nowrap border-b-2 pb-3.5 text-[13px] font-medium transition hover:text-[#6E2139] ${
+                  isActive(category.href)
+                    ? "border-[#6E2139] text-[#6E2139]"
+                    : "border-transparent text-[#2E2323]"
+                }`}
               >
-                {category}
-              </button>
+                {category.label}
+              </Link>
             ))}
           </nav>
         </div>
       </header>
 
- 
       <div
         onClick={() => setIsMenuOpen(false)}
         className={`fixed inset-0 z-60 bg-black/30 transition-opacity duration-300 lg:hidden ${
@@ -171,16 +194,15 @@ function Header() {
         }`}
       />
 
-   
       <aside
         aria-label="منوی دسته‌بندی محصولات"
         aria-hidden={!isMenuOpen}
-        className={`fixed right-0 top-0 z-70 h-dvh w-[min(85vw,360px)] overflow-y-auto border-l border-[#E8C8D2] bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
+        className={`fixed right-0 top-0 z-70 h-dvh w-[min(85vw,360px)] overflow-y-auto border-l border-[#EADFDF] bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden ${
           isMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-[#E8C8D2] px-5 py-5">
-          <h2 className="text-lg font-bold text-[#7B263F]">
+        <div className="flex items-center justify-between border-b border-[#EADFDF] px-5 py-5">
+          <h2 className="text-lg font-bold text-[#6E2139]">
             Beauty Shop
           </h2>
 
@@ -188,7 +210,7 @@ function Header() {
             type="button"
             aria-label="بستن منو"
             onClick={() => setIsMenuOpen(false)}
-            className="cursor-pointer text-[#7B263F] transition hover:text-[#A64D68]"
+            className="cursor-pointer text-[#6E2139] transition hover:text-[#8F3453]"
           >
             <FiX size={23} strokeWidth={1.5} />
           </button>
@@ -196,14 +218,18 @@ function Header() {
 
         <nav className="flex flex-col px-5 py-3">
           {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
+            <Link
+              key={category.label}
+              href={category.href}
               onClick={() => setIsMenuOpen(false)}
-              className="cursor-pointer border-b border-[#E8C8D2] py-4 text-right text-sm text-[#5F454D] transition hover:text-[#7B263F]"
+              className={`cursor-pointer border-b border-[#F3E4E4] py-4 text-right text-sm transition hover:text-[#6E2139] ${
+                isActive(category.href)
+                  ? "font-bold text-[#6E2139]"
+                  : "text-[#2E2323]"
+              }`}
             >
-              {category}
-            </button>
+              {category.label}
+            </Link>
           ))}
         </nav>
       </aside>

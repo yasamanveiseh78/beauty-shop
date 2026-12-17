@@ -80,6 +80,12 @@ const userSchema = new Schema({
     type: [addressSchema],
     default: [],
   },
+
+favorites: {
+  type: [Number],
+  default: [],
+},
+
 });
 
 const User = models.User || model("User", userSchema);

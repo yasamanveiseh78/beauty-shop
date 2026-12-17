@@ -1,9 +1,8 @@
 
+import Home from "@/components/template/Home";
 
-function page() {
-  return (
-    <div>page</div>
-  )
+function Page() {
+  return <Home />;
 }
 
-export default page
+export default Page;
