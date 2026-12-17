@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSelector } from "react-redux";
 
 import {
   FiSearch,
@@ -24,6 +25,8 @@ function Header() {
   const { data: session, status } = useSession();
   const { favorites, loading } = useFavorites();
 
+  const cartItems = useSelector((state) => state.cart.cartItems);
+
   const pathname = usePathname();
 
   const categories = [
@@ -37,6 +40,8 @@ function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const favoriteCount = favorites.length;
+
+  const cartCount = cartItems.length;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -102,7 +107,6 @@ function Header() {
                   className="flex max-w-40 cursor-pointer items-center gap-2 rounded-lg border border-[#EADFDF] p-2 text-sm font-medium text-[#6E2139] transition hover:border-[#6E2139] hover:text-[#8F3453] sm:px-3"
                 >
                   <FiUser size={20} strokeWidth={1.5} />
-
                   <span className="hidden truncate sm:inline">
                     {session.user?.name || "حساب کاربری"}
                   </span>
@@ -123,28 +127,24 @@ function Header() {
               <Link
                 href="/dashboard/favorites"
                 aria-label={`علاقه‌مندی‌ها، ${favoriteCount} محصول`}
-                className="relative -m-1 cursor-pointer p-1 text-[#6E2139] transition hover:text-[#8F3453]"
+                className="flex cursor-pointer items-center gap-1.5 text-[#6E2139] transition hover:text-[#8F3453]"
               >
                 <FiHeart size={22} strokeWidth={1.5} />
-
-                {!loading && favoriteCount > 0 && (
-                  <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#6E2139] px-1 text-[9px] font-semibold text-white">
-                    {favoriteCount > 99 ? "99+" : favoriteCount}
-                  </span>
-                )}
+                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#F5E9ED] px-1.5 text-xs font-bold text-[#6E2139]">
+                  {loading ? "…" : favoriteCount > 99 ? "99+" : favoriteCount}
+                </span>
               </Link>
 
-              <button
-                type="button"
-                aria-label="سبد خرید"
-                className="relative -m-1 cursor-pointer p-1 text-[#6E2139] transition hover:text-[#8F3453]"
+              <Link
+                href="/cart"
+                aria-label={`سبد خرید، ${cartCount} محصول`}
+                className="flex cursor-pointer items-center gap-1.5 text-[#6E2139] transition hover:text-[#8F3453]"
               >
                 <FiShoppingBag size={22} strokeWidth={1.5} />
-
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#6E2139] text-[9px] text-white">
-                  0
+                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#F5E9ED] px-1.5 text-xs font-bold text-[#6E2139]">
+                  {cartCount > 99 ? "99+" : cartCount}
                 </span>
-              </button>
+              </Link>
             </div>
 
             <div className="col-span-2 w-full lg:hidden">

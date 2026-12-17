@@ -3,6 +3,9 @@
 
 import { FiHeart, FiShoppingCart } from "react-icons/fi";
 import { useFavorites } from "@/providers/FavoritesProvider";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/redux/features/cart/cartSlice";
+import toast from "react-hot-toast";
 
 const DOLLAR_TO_TOMAN = 250000;
 
@@ -19,6 +22,7 @@ function faNumber(value) {
 }
 
 function ProductCard({ product }) {
+  const dispatch = useDispatch();
   const { favorites, toggleFavorite, loading } = useFavorites();
 
   const productId = Number(product.id);
@@ -29,6 +33,11 @@ function ProductCard({ product }) {
   const discountedPrice = hasDiscount
     ? product.price * (1 - product.discountPercentage / 100)
     : product.price;
+
+  const handleAddToCart = () => {
+    dispatch(addToCart(product));
+    toast.success("محصول به سبد خرید اضافه شد.");
+  };
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
@@ -96,6 +105,7 @@ function ProductCard({ product }) {
 
         <button
           type="button"
+          onClick={handleAddToCart}
           className="mt-3 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#7B263F] py-2 text-[11px] font-semibold text-[#7B263F] transition hover:bg-[#7B263F] hover:text-white sm:mt-4 sm:gap-2 sm:py-2.5 sm:text-sm"
         >
           <FiShoppingCart size={15} />
