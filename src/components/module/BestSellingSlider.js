@@ -49,7 +49,7 @@ function BestSellingSlider({ products }) {
           className="pb-2!"
         >
           {products.map((product, index) => (
-            <SwiperSlide key={product.id} className="!h-auto">
+            <SwiperSlide key={product.id} className="h-auto!">
               <ScrollReveal delay={index * 120}>
                 <ProductCard product={product} />
               </ScrollReveal>

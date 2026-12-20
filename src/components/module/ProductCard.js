@@ -21,14 +21,15 @@ function faNumber(value) {
   );
 }
 
-function ProductCard({ product }) {
+function ProductCard({ product, showDiscount = false }) {
   const dispatch = useDispatch();
   const { favorites, toggleFavorite, loading } = useFavorites();
 
   const productId = Number(product.id);
   const isFavorite = favorites.includes(productId);
 
-  const hasDiscount = product.discountPercentage > 0;
+  const hasDiscount =
+    showDiscount && product.discountPercentage > 0;
 
   const discountedPrice = hasDiscount
     ? product.price * (1 - product.discountPercentage / 100)

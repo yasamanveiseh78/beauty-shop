@@ -7,8 +7,12 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
 export const metadata = {
-  title: "Beauty Shop | فروشگاه لوازم آرایشی",
-  description: "فروشگاه آنلاین محصولات آرایشی و بهداشتی",
+  title: {
+    default: "بیوتی شاپ | فروشگاه آنلاین زیبایی",
+    template: "%s | بیوتی شاپ",
+  },
+  description:
+    "بیوتی شاپ، مرجع خرید آنلاین محصولات آرایشی، مراقبت پوست و عطر با تنوعی از محصولات منتخب.",
 };
 
 export default function RootLayout({ children }) {

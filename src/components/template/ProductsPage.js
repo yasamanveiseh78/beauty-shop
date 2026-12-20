@@ -10,24 +10,29 @@ function ProductsPage({
   totalPages,
   isDiscountPage = false,
   isBestSellingPage = false,
+  searchTerm = "",
   categoryTitle = "",
   categorySlug = "",
 }) {
-  const pageTitle = categoryTitle
-    ? categoryTitle
-    : isDiscountPage
-      ? "محصولات تخفیف‌دار"
-      : isBestSellingPage
-        ? "پرفروش‌ترین محصولات"
-        : "محصولات فروشگاه";
+  const pageTitle = searchTerm
+    ? `نتایج جست‌وجو برای «${searchTerm}»`
+    : categoryTitle
+      ? categoryTitle
+      : isDiscountPage
+        ? "محصولات تخفیف‌دار"
+        : isBestSellingPage
+          ? "پرفروش‌ترین محصولات"
+          : "محصولات فروشگاه";
 
-  const pageDescription = categoryTitle
-    ? `محصولات دسته‌بندی ${categoryTitle} رو مشاهده کن.`
-    : isDiscountPage
-      ? "محصولات منتخب با تخفیف ویژه رو اینجا پیدا کن."
-      : isBestSellingPage
-        ? "محبوب‌ترین محصولات فروشگاه رو مشاهده کن."
-        : "محصولات موردنظرت رو از میان دسته‌بندی‌های مختلف پیدا کن.";
+  const pageDescription = searchTerm
+    ? `محصولات مرتبط با عبارت «${searchTerm}» رو مشاهده کن.`
+    : categoryTitle
+      ? `محصولات دسته‌بندی ${categoryTitle} رو مشاهده کن.`
+      : isDiscountPage
+        ? "محصولات منتخب با تخفیف ویژه رو اینجا پیدا کن."
+        : isBestSellingPage
+          ? "محبوب‌ترین محصولات فروشگاه رو مشاهده کن."
+          : "محصولات موردنظرت رو از میان دسته‌بندی‌های مختلف پیدا کن.";
 
   function getPageUrl(page) {
     if (categorySlug) {
@@ -36,6 +41,10 @@ function ProductsPage({
 
     const query = new URLSearchParams();
     query.set("page", page);
+
+    if (searchTerm) {
+      query.set("search", searchTerm);
+    }
 
     if (isDiscountPage) {
       query.set("discount", "true");
@@ -53,9 +62,11 @@ function ProductsPage({
       dir="rtl"
       className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8"
     >
-      <div className="mb-5 lg:hidden">
-        <ProductSidebar />
-      </div>
+      {!searchTerm && (
+        <div className="mb-5 lg:hidden">
+          <ProductSidebar />
+        </div>
+      )}
 
       <div className="mb-8">
         <h1 className="text-xl font-bold text-[#343434] sm:text-2xl">
@@ -67,21 +78,35 @@ function ProductsPage({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
-        <div className="hidden lg:block">
-          <ProductSidebar />
-        </div>
+      <div
+        className={`grid grid-cols-1 items-start gap-6 ${
+          searchTerm
+            ? ""
+            : "lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8"
+        }`}
+      >
+        {!searchTerm && (
+          <div className="hidden lg:block">
+            <ProductSidebar />
+          </div>
+        )}
 
         <section>
           {products.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  showDiscount={true}
+                />
               ))}
             </div>
           ) : (
             <p className="rounded-xl border border-gray-200 py-16 text-center text-sm text-gray-500">
-              محصولی برای نمایش وجود ندارد.
+              {searchTerm
+                ? "محصولی مطابق عبارت جست‌وجوشده پیدا نشد."
+                : "محصولی برای نمایش وجود ندارد."}
             </p>
           )}
 

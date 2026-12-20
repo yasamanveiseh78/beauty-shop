@@ -2,9 +2,16 @@
 import {
   getProducts,
   getDiscountedProducts,
+  searchProducts,
 } from "@/lib/products";
 
 import ProductsPage from "@/components/template/ProductsPage";
+
+export const metadata = {
+  title: "محصولات فروشگاه",
+  description:
+    "مشاهده و خرید انواع محصولات آرایشی، مراقبت پوست و عطر در بیوتی شاپ.",
+};
 
 const PRODUCTS_PER_PAGE = 6;
 
@@ -16,6 +23,7 @@ async function Products({ searchParams }) {
     Number(params?.page) || 1
   );
 
+  const searchTerm = params?.search?.trim() || "";
   const isDiscountPage = params?.discount === "true";
   const isBestSellingPage = params?.sort === "bestselling";
 
@@ -23,8 +31,17 @@ async function Products({ searchParams }) {
 
   let data;
 
-  if (isDiscountPage) {
-    data = await getDiscountedProducts(PRODUCTS_PER_PAGE, skip);
+  if (searchTerm) {
+    data = await searchProducts(
+      searchTerm,
+      PRODUCTS_PER_PAGE,
+      skip
+    );
+  } else if (isDiscountPage) {
+    data = await getDiscountedProducts(
+      PRODUCTS_PER_PAGE,
+      skip
+    );
   } else if (isBestSellingPage) {
     const allProducts = await getProducts(100, 0);
 
@@ -40,7 +57,10 @@ async function Products({ searchParams }) {
       total: allProducts.total,
     };
   } else {
-    data = await getProducts(PRODUCTS_PER_PAGE, skip);
+    data = await getProducts(
+      PRODUCTS_PER_PAGE,
+      skip
+    );
   }
 
   const totalPages = Math.ceil(
@@ -54,6 +74,7 @@ async function Products({ searchParams }) {
       totalPages={totalPages}
       isDiscountPage={isDiscountPage}
       isBestSellingPage={isBestSellingPage}
+      searchTerm={searchTerm}
     />
   );
 }

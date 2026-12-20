@@ -4,13 +4,13 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 
 import {
   FiSearch,
-  FiShoppingBag,
   FiHeart,
+  FiShoppingCart,
   FiMenu,
   FiX,
   FiUser,
@@ -21,6 +21,7 @@ import { useFavorites } from "@/providers/FavoritesProvider";
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
 
   const { data: session, status } = useSession();
   const { favorites, loading } = useFavorites();
@@ -28,6 +29,7 @@ function Header() {
   const cartItems = useSelector((state) => state.cart.cartItems);
 
   const pathname = usePathname();
+  const router = useRouter();
 
   const categories = [
     { label: "صفحه اصلی", href: "/" },
@@ -40,8 +42,22 @@ function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const favoriteCount = favorites.length;
-
   const cartCount = cartItems.length;
+
+  function handleSearch(event) {
+    event.preventDefault();
+
+    const normalizedSearch = searchTerm.trim();
+
+    if (!normalizedSearch) return;
+
+    setSearchTerm("");
+    setIsMenuOpen(false);
+
+    router.push(
+      `/products?search=${encodeURIComponent(normalizedSearch)}`
+    );
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -84,18 +100,29 @@ function Header() {
               </Link>
             </div>
 
-            <div className="hidden w-full lg:block">
+            <form
+              onSubmit={handleSearch}
+              className="hidden w-full lg:block"
+            >
               <div className="flex h-11 w-full items-center gap-2 rounded-full border border-[#EADFDF] bg-[#FBF8F6] pr-4 pl-1.5 transition focus-within:border-[#6E2139]">
                 <input
-                  type="text"
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="جستجوی برند، محصول یا دسته‌بندی…"
+                  aria-label="جستجوی محصولات"
                   className="h-full w-full bg-transparent text-sm text-[#2E2323] outline-none placeholder:text-[#9A8A90]"
                 />
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#6E2139] text-white">
+
+                <button
+                  type="submit"
+                  aria-label="جستجو"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#6E2139] text-white transition hover:bg-[#8F3453]"
+                >
                   <FiSearch size={17} strokeWidth={1.8} />
-                </span>
+                </button>
               </div>
-            </div>
+            </form>
 
             <div className="flex items-center justify-end gap-2.5 sm:gap-5">
               {status === "loading" ? (
@@ -140,25 +167,36 @@ function Header() {
                 aria-label={`سبد خرید، ${cartCount} محصول`}
                 className="flex cursor-pointer items-center gap-1.5 text-[#6E2139] transition hover:text-[#8F3453]"
               >
-                <FiShoppingBag size={22} strokeWidth={1.5} />
+                <FiShoppingCart size={22} strokeWidth={1.5} />
                 <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#F5E9ED] px-1.5 text-xs font-bold text-[#6E2139]">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               </Link>
             </div>
 
-            <div className="col-span-2 w-full lg:hidden">
+            <form
+              onSubmit={handleSearch}
+              className="col-span-2 w-full lg:hidden"
+            >
               <div className="flex h-11 w-full items-center gap-2 rounded-full border border-[#EADFDF] bg-[#FBF8F6] pr-4 pl-1.5 transition focus-within:border-[#6E2139]">
                 <input
-                  type="text"
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="جستجوی برند، محصول یا دسته‌بندی…"
+                  aria-label="جستجوی محصولات"
                   className="h-full w-full bg-transparent text-sm text-[#2E2323] outline-none placeholder:text-[#9A8A90]"
                 />
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#6E2139] text-white">
+
+                <button
+                  type="submit"
+                  aria-label="جستجو"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#6E2139] text-white transition hover:bg-[#8F3453]"
+                >
                   <FiSearch size={17} strokeWidth={1.8} />
-                </span>
+                </button>
               </div>
-            </div>
+            </form>
           </div>
 
           <nav
