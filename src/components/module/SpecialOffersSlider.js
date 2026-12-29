@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -18,7 +19,6 @@ function SpecialOffersSlider({ products }) {
       dir="rtl"
       className="mx-auto max-w-350 px-4 py-12 sm:px-6 lg:px-8"
     >
-  
       <ScrollReveal className="mb-7">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -39,7 +39,6 @@ function SpecialOffersSlider({ products }) {
         </div>
       </ScrollReveal>
 
-  
       <div className="sm:hidden">
         <Swiper
           dir="rtl"
@@ -51,18 +50,23 @@ function SpecialOffersSlider({ products }) {
           {products.map((product, index) => (
             <SwiperSlide key={product.id} className="!h-auto">
               <ScrollReveal delay={index * 120}>
-                <ProductCard product={product} />
+                <ProductCard
+                  product={product}
+                  showDiscount={true}
+                />
               </ScrollReveal>
             </SwiperSlide>
           ))}
         </Swiper>
       </div>
 
-  
       <div className="hidden grid-cols-2 gap-4 sm:grid sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">
         {products.map((product, index) => (
           <ScrollReveal key={product.id} delay={index * 120}>
-            <ProductCard product={product} />
+            <ProductCard
+              product={product}
+              showDiscount={true}
+            />
           </ScrollReveal>
         ))}
       </div>
