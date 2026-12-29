@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Beauty Shop | فروشگاه اینترنتی محصولات زیبایی
 
-## Getting Started
+**لینک نسخه آنلاین:** [مشاهده Beauty Shop](https://beauty-shop-ruby.vercel.app/)
 
-First, run the development server:
+## معرفی پروژه
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Beauty Shop یک فروشگاه اینترنتی فول‌استک برای عرضه محصولات آرایشی، مراقبت از پوست و عطر است که با Next.js توسعه داده شده است. این پروژه شامل سیستم احراز هویت، مدیریت حساب کاربری، جست‌وجو و فیلتر محصولات و مدیریت سبد خرید و علاقه‌مندی‌ها است.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## قابلیت‌ها
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- احراز هویت کاربران با NextAuth
+- ثبت‌نام و ورود با ایمیل و رمز عبور
+- رمزنگاری رمز عبور با bcryptjs
+- مدیریت نشست کاربران با JWT
+- مدیریت نقش کاربران و مدیر
+- محافظت از صفحات و APIهای اختصاصی کاربران
+- پیاده‌سازی API Routes برای مدیریت اطلاعات کاربران
+- اتصال به MongoDB با Mongoose
+- دریافت و نمایش محصولات از API خارجی
+- جست‌وجو و فیلتر محصولات بر اساس دسته‌بندی
+- نمایش محصولات پرفروش و تخفیف‌دار
+- مدیریت علاقه‌مندی‌های کاربران
+- مدیریت سبد خرید با Redux Toolkit و Local Storage
+- مدیریت اطلاعات حساب کاربری و آدرس‌های ارسال
+- استفاده از Server Components و Client Components
+- طراحی واکنش‌گرا با پشتیبانی از زبان فارسی و چیدمان RTL
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## تکنولوژی‌های استفاده‌شده
 
-## Learn More
+- Next.js
+- React
+- JavaScript
+- Tailwind CSS
+- Redux Toolkit
+- MongoDB
+- Mongoose
+- NextAuth.js
+- bcryptjs
+- React Icons
+- React Hot Toast
 
-To learn more about Next.js, take a look at the following resources:
+## ساختار پروژه
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app`: صفحات برنامه و API Routes
+- `components`: کامپوننت‌های Layout، Module و Template
+- `lib`: توابع اتصال دیتابیس و دریافت اطلاعات محصولات
+- `models`: مدل‌های دیتابیس
+- `providers`: مدیریت Providerهای برنامه
+- `redux`: مدیریت وضعیت سبد خرید
+- `utils`: توابع کمکی پروژه
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
